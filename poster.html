@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World Review — 26 November 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#f3eee3; }
+  body {
+    width:1024px; height:1024px; overflow:hidden;
+    color:#17130e; background:#f3eee3;
+    font-family:"Liberation Sans", Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page { position:relative; width:1024px; height:1024px; padding:26px 36px 18px;
+          display:flex; flex-direction:column; }
+  .frame { position:absolute; inset:12px; border:1px solid #17130e; }
+
+  /* ---------- masthead ---------- */
+  .mast { display:flex; align-items:flex-end; justify-content:space-between;
+          padding-bottom:8px; }
+  .mast-title { font-family:"Liberation Serif", Georgia, serif; font-weight:700;
+                font-size:46px; line-height:0.86; letter-spacing:.1em; }
+  .mast-meta { text-align:right; font-size:8.8px; letter-spacing:.22em;
+               text-transform:uppercase; line-height:1.7; }
+  .rule-red { height:3px; background:#b31b1b; }
+  .rule { height:1px; background:#17130e; }
+
+  /* ---------- dateline ---------- */
+  .dateline { display:flex; align-items:center; gap:15px; padding:10px 0 9px; }
+  .badge { width:56px; height:56px; background:#b31b1b; color:#f3eee3;
+           display:flex; align-items:center; justify-content:center;
+           font-family:"Liberation Serif", Georgia, serif; font-size:34px;
+           font-weight:700; padding-bottom:4px; }
+  .dow { font-size:10px; letter-spacing:.36em; text-transform:uppercase;
+         color:#b31b1b; font-weight:700; margin-bottom:3px; }
+  .datefull { font-family:"Liberation Serif", Georgia, serif; font-size:36px;
+              font-weight:700; line-height:1; }
+  .dl-right { margin-left:auto; text-align:right; font-size:8.6px;
+              letter-spacing:.22em; text-transform:uppercase; line-height:1.75;
+              color:#4a423a; }
+
+  /* ---------- lead ---------- */
+  .lead { display:flex; gap:22px; padding:11px 0 12px; align-items:flex-start; }
+  .kicker { font-size:9.2px; letter-spacing:.26em; text-transform:uppercase;
+            font-weight:700; color:#b31b1b; }
+  .lead-text { flex:1 1 auto; min-width:0; }
+  .lead-text .kicker { margin-bottom:6px; }
+  .lead h1 { font-family:"Liberation Serif", Georgia, serif; font-size:45px;
+             line-height:1.02; font-weight:700; letter-spacing:-.012em; }
+  .lead .dek { font-size:12.4px; line-height:1.42; margin-top:9px; max-width:660px; }
+  .lead-art { flex:0 0 152px; padding-top:2px; }
+  .lead-art svg { width:152px; height:152px; display:block; }
+
+  /* ---------- grid ---------- */
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;
+          flex:1 1 auto; border-bottom:1px solid #17130e; }
+  .cell { padding:10px 16px 9px; display:flex; flex-direction:column; }
+  .cell .src { margin-top:auto; padding-top:7px; font-size:8.6px; letter-spacing:.18em;
+               text-transform:uppercase; color:#5d5347; border-top:1px solid #cdc1ab; }
+  .cell:nth-child(n+4) { border-top:1px solid #17130e; }
+  .cell:nth-child(1), .cell:nth-child(4) { padding-left:0; }
+  .cell:nth-child(3), .cell:nth-child(6) { padding-right:0; }
+  .cell:nth-child(3n+2), .cell:nth-child(3n) { border-left:1px solid #17130e; }
+  .cell-top { display:flex; justify-content:space-between; align-items:flex-start;
+              gap:8px; margin-bottom:7px; }
+  .ico { flex:0 0 auto; margin-top:-2px; }
+  .ico svg { width:31px; height:31px; display:block; }
+  .cell h2 { font-family:"Liberation Serif", Georgia, serif; font-size:22.6px;
+             line-height:1.1; font-weight:700; letter-spacing:-.006em;
+             margin-bottom:7px; }
+  .cell p { font-size:11.9px; line-height:1.43; color:#2a2318; }
+  .cell .src { min-height:0; }
+
+  /* ---------- numbers strip ---------- */
+  .nums { display:flex; border-bottom:1px solid #17130e; }
+  .num { flex:1 1 0; padding:7px 16px 8px; border-left:1px solid #b8ac97; }
+  .num:first-child { border-left:0; padding-left:0; }
+  .num:last-child { padding-right:0; }
+  .num b { display:block; font-family:"Liberation Serif", Georgia, serif;
+           font-size:29px; line-height:1; font-weight:700; letter-spacing:-.01em; }
+  .num b em { font-style:normal; color:#b31b1b; }
+  .num span { display:block; font-size:9.6px; line-height:1.32; margin-top:4px;
+              letter-spacing:.06em; text-transform:uppercase; color:#3a3226; }
+
+  /* ---------- briefs ---------- */
+  .also { display:flex; gap:18px; padding:7px 0 6px; align-items:flex-start; }
+  .also-tag { flex:0 0 auto; background:#17130e; color:#f3eee3; font-size:8.8px;
+              letter-spacing:.24em; text-transform:uppercase; font-weight:700;
+              padding:5px 9px 4px; margin-top:2px; }
+  .also-item { flex:1 1 0; min-width:0; padding-left:16px; border-left:1px solid #b8ac97; }
+  .also-item:first-of-type { border-left:0; padding-left:0; }
+  .also-item h4 { font-family:"Liberation Serif", Georgia, serif; font-size:14px;
+                  line-height:1.12; font-weight:700; margin-bottom:3px; }
+  .also-item p { font-size:9.8px; line-height:1.3; color:#2a2318; }
+
+  /* ---------- footer ---------- */
+  .foot { display:flex; justify-content:space-between; align-items:center;
+          margin-top:auto; border-top:1px solid #17130e; padding-top:7px;
+          font-size:8.4px; letter-spacing:.16em; text-transform:uppercase;
+          color:#4a423a; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="frame"></div>
+
+  <header class="mast">
+    <div class="mast-title">THE WORLD REVIEW</div>
+    <div class="mast-meta">
+      Vol. VII &nbsp;·&nbsp; No. 331<br>
+      Complete edition &nbsp;·&nbsp; one page
+    </div>
+  </header>
+  <div class="rule-red"></div>
+
+  <section class="dateline">
+    <div class="badge">26</div>
+    <div>
+      <div class="dow">Thursday</div>
+      <div class="datefull">26 November 2026</div>
+    </div>
+    <div class="dl-right">Ten stories<br>Five continents</div>
+  </section>
+  <div class="rule"></div>
+
+  <section class="lead">
+    <div class="lead-text">
+      <div class="kicker">Trade &nbsp;·&nbsp; Washington</div>
+      <h1>Trump opens a new tariff front against fourteen trading partners</h1>
+      <p class="dek">Duties filed under Section 301 would start at 20 per cent on Chinese goods
+        and 15 per cent on the European Union’s, landing the same day that American inflation
+        climbed to 3.8 per cent. Beijing and Brussels both dispute the excess-capacity finding
+        behind the case.</p>
+    </div>
+    <div class="lead-art">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 55h54"/>
+        <rect x="9" y="34" width="17" height="13"/>
+        <rect x="28" y="34" width="17" height="13"/>
+        <rect x="18" y="19" width="17" height="13"/>
+        <path d="M41 47V12"/>
+        <path d="M33 20l8-8 8 8"/>
+      </svg>
+    </div>
+  </section>
+  <div class="rule"></div>
+
+  <section class="grid">
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Europe &nbsp;·&nbsp; Berlin</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 6l20 7v16c0 14-9 23-20 27-11-4-20-13-20-27V13l20-7z"/>
+            <path d="M32 40V22M25 29l7-7 7 7"/>
+          </svg>
+        </div>
+      </div>
+      <h2>Russia sets a record post-Soviet defence budget</h2>
+      <p>Merz told the Bundestag that Moscow’s ambitions reach beyond Ukraine, as Berlin lifts
+        defence spending by 30 per cent and pledges €11.6bn to Kyiv. Only 46 per cent of Germans
+        now back military aid. Berlin also says it takes seriously allied intelligence that
+        Russia could put a nuclear weapon in orbit next month.</p>
+      <div class="src">Bloomberg · 26 Nov</div>
+    </article>
+
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Middle East &nbsp;·&nbsp; Jerusalem</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="34" width="44" height="26"/>
+            <path d="M22 34v10M42 34v10"/>
+            <path d="M22 22h20v12H22z"/>
+            <path d="M26 28l4 4 7-8"/>
+          </svg>
+        </div>
+      </div>
+      <h2>Eisenkot secures his first coalition partner</h2>
+      <p>His pact with Avigdor Lieberman still leaves the bloc short of the 61 seats needed, with
+        a 6 December deadline. The left-wing Democrats suspended talks with him over his contacts
+        with Likud. Judges separately advised dropping the gravest charge against Netanyahu.</p>
+      <div class="src">Al Jazeera · 25 Nov</div>
+    </article>
+
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Africa &nbsp;·&nbsp; Cairo</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 7c8 12 13 17 13 26a13 13 0 0 1-26 0c0-8 4-12 8-18 1 6 2 8 4 10 2-7 1-13 1-18z"/>
+            <path d="M6 58h12M26 58h12M46 58h12"/>
+          </svg>
+        </div>
+      </div>
+      <h2>A fuel tanker fire kills 31 on Cairo’s ring road</h2>
+      <p>Twenty-seven vehicles burned on the ring road near Giza and 39 ambulances ferried the
+        injured to hospital. Prosecutors ordered DNA tests to name two of the dead. Nearly 6,000
+        people die on Egypt’s roads each year.</p>
+      <div class="src">Reuters · 25 Nov</div>
+    </article>
+
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Science &nbsp;·&nbsp; Jiuquan</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 5c7.5 7 11.5 17 11.5 27v6h-23v-6C20.5 22 24.5 12 32 5z"/>
+            <circle cx="32" cy="23" r="4.6"/>
+            <path d="M20.5 31L10 45l10-2.5M43.5 31L54 45l-10-2.5"/>
+            <path d="M27 38v8M37 38v8"/>
+          </svg>
+        </div>
+      </div>
+      <h2>A Pakistani astronaut boards China’s Tiangong</h2>
+      <p>Muhammad Zeeshan Ali, a former air-force pilot, lifted off from Jiuquan with Tang Hongbo
+        and Wu Yi and docked 3½ hours later. He stays a week, then returns with two of the
+        Shenzhou-23 crew.</p>
+      <div class="src">Xinhua · 25 Nov</div>
+    </article>
+
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Americas &nbsp;·&nbsp; New York</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 6c9 0 15 6.5 15 15s-6.5 16.5-15 16.5S17 30.5 17 21 23 6 32 6z"/>
+            <path d="M32 37.5v9"/>
+            <path d="M25 46.5h14v7H25z"/>
+            <path d="M23.5 17.5c2-3.5 5-5.5 8.5-6"/>
+          </svg>
+        </div>
+      </div>
+      <h2>A nor’easter postpones the Macy’s parade</h2>
+      <p>The 100th march shifts to Saturday 28 November — a first in a century — as a nor’easter
+        brings 60mph gusts to the city and 70mph on the Jersey Shore. NBC will repeat last
+        year’s parade.</p>
+      <div class="src">NBC News · 25 Nov</div>
+    </article>
+
+    <article class="cell">
+      <div class="cell-top">
+        <div class="kicker">Technology &nbsp;·&nbsp; Washington</div>
+        <div class="ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="24" y="27" width="16" height="14"/>
+            <path d="M24 34H6M40 34h18"/>
+            <path d="M6 26v16M58 26v16"/>
+            <path d="M32 41v9M24 54h16"/>
+          </svg>
+        </div>
+      </div>
+      <h2>SpaceX wins a licence for a million satellites</h2>
+      <p>The FCC approved the first orbital data-centre fleet: one craft aloft by 2033,
+        deployments to 2040. SpaceX concedes the economics are unproven; astronomers warn of
+        debris and ruined night skies.</p>
+      <div class="src">AP · 26 Nov</div>
+    </article>
+  </section>
+
+  <section class="nums">
+    <div class="num"><b><em>14</em></b><span>Trading partners facing fresh US duties</span></div>
+    <div class="num"><b>20%</b><span>Opening tariff on Chinese imports</span></div>
+    <div class="num"><b>3.8%</b><span>US inflation, up from 3.7% in September</span></div>
+    <div class="num"><b><em>1m</em></b><span>Satellites licensed to a single operator</span></div>
+  </section>
+
+  <section class="also">
+    <div class="also-tag">Also in brief</div>
+    <div class="also-item">
+      <h4>Pyongyang expels a Swiss envoy</h4>
+      <p>Pyongyang orders Bern’s new office shut within 48 hours, in reprisal for sanctions on a
+        children’s camp.</p>
+    </div>
+    <div class="also-item">
+      <h4>Honiara turns to Canberra</h4>
+      <p>The Solomon Islands signs a security treaty with Australia, A$740m attached, and lets
+        its 2022 pact with China lapse.</p>
+    </div>
+    <div class="also-item">
+      <h4>204 off 53 balls, aged 15</h4>
+      <p>Vaibhav Sooryavanshi’s 28 sixes for India A against UAE A rewrite the List A record
+        book.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Reporting: Reuters &nbsp;·&nbsp; BBC &nbsp;·&nbsp; AP &nbsp;·&nbsp; AFP &nbsp;·&nbsp; Al Jazeera &nbsp;·&nbsp; NBC News</span>
+    <span>26 · xi · mmxxvi</span>
+  </footer>
+</div>
+</body>
+</html>
